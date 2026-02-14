@@ -1,0 +1,27 @@
+import type { Skill } from "./types";
+
+interface SkillListProps {
+    skills: Skill[];
+}
+
+const SkillList = ({ skills }: SkillListProps) => {
+    const getBadge = (level: Skill["level"]) => {
+        if (level === "Beginner") return "Beginner";
+        if (level === "Intermediate") return "Intermediate";
+        return "Expert";
+    };
+
+    return (
+
+        <ul>
+            {skills.map((skill) => (
+                <li key={skill.id}>
+                    {skill.name} - {getBadge(skill.level)}
+                </li>
+            ))}
+        </ul>
+    );
+};
+
+export default SkillList;
+
